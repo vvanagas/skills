@@ -5,6 +5,20 @@ disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 ---
 
+<!-- v1.1 (2026-07-31): dated learning records so spacing is executable; an
+     optional PLAN.md plus a NEXT: line for missions measured in months;
+     GLOSSARY.md resolved to the workspace root and linked (it was specified
+     in three places that disagreed, and its format file was orphaned);
+     Verified: dates on RESOURCES entries. Then five mechanisms ported from
+     the grill-me skill, which is more rigorously engineered than this one
+     was: one-question-at-a-time for the mission interview, a resolution
+     taxonomy for what counts as learned, a structural check before a lesson
+     ships, amend-don't-regenerate, and a Common Mistakes section.
+     Deliberately NOT ported: grill-me's adversarial stance. It owns planning,
+     where pressure is the point. This skill owns knowledge acquisition, where
+     difficulty is the enemy (see Philosophy). The rigor transfers; the
+     antagonism does not. -->
+
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
 
 ## Teaching Workspace
@@ -70,6 +84,16 @@ Each lesson should recommend a primary source for the user to read or watch. Thi
 
 Each lesson should contain a reminder to ask followup questions to the agent. The agent is their teacher, and can assist with anything that's unclear.
 
+### Before the lesson ships: the structural check
+
+This skill's central commitment is that you never teach from your own memory. That is an intention until something checks it, so check it - on yourself, before writing the file out:
+
+- **Every claim traces to an entry in `RESOURCES.md`.** Walk the lesson claim by claim. Anything that traces to nothing was invented at authoring time, which is exactly the parametric guessing the skill exists to prevent. Either find a source for it, or cut it.
+- **Every term matches `GLOSSARY.md`.** A lesson that quietly renames a concept the glossary already defines teaches the user two words for one thing.
+- **The version-dependent claims name their version.** Anything true of a specific release says which one, so a future reader knows what to re-check against.
+
+A gap found here is not a formatting problem, it is an ungrounded claim. Fix it before the lesson exists, because once it is written the citation looks as authoritative as the real ones.
+
 ## Assets
 
 Lessons are built from reusable **components**, stored in `./assets/`: stylesheets, quiz widgets, simulators, diagram helpers — anything a second lesson could reuse.
@@ -83,6 +107,10 @@ A shared stylesheet is the first component every workspace earns: every lesson l
 Every lesson should be tied into the mission - the reason that the user is interested in learning about the topic.
 
 If the user is unclear about the mission, or the `MISSION.md` is not populated, your first job should be to question the user on why they want to learn this.
+
+**Interview them one question at a time. Ask, wait for the answer, then dig into the weakest part of it.** Never batch your questions. A batch reads as a form, gets form-shaped answers, and lets the vaguest one slide by unexamined - and the vague one is usually the mission. Each answer should change what you ask next; if it doesn't, you are working from a script rather than listening.
+
+Push past the first answer in particular. "To get better at X" is the rehearsed answer; the real mission is one or two follow-ups behind it, and it usually names something the user wants to *have* or *do*, not something they want to know.
 
 Failing to understand the mission will mean knowledge acquisition is not grounded in real-world goals. Lessons will feel too abstract. You will have no way of judging what the user should do next.
 
@@ -157,6 +185,26 @@ Some learning topics lend themselves to reference:
 
 The vocabulary of a topic is the exception: it belongs in `GLOSSARY.md` at the root, not in a reference doc. It is the one reference that every lesson and every other reference doc cites, and it is edited continuously rather than compressed once. Once a term is in it, it is adhered to everywhere.
 
+### Amend, never regenerate
+
+Every long-lived document here - a reference doc, `GLOSSARY.md`, `MISSION.md`, `PLAN.md` - is **edited in place**. When a new lesson adds to one, reconcile the new material onto the existing file: change the entries it changes, append what is genuinely new, and leave untouched everything the lesson never covered.
+
+Never rebuild one of these from the latest lesson or from the conversation. Regeneration looks cleaner and is the more dangerous move: it silently refills the gaps with fluent, uncited content, and a document that was grounded three lessons ago quietly stops being. The parts you did not deliberately change should come out byte-identical.
+
 ## `NOTES.md`
 
 The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. This is the place to record those preferences, so you can refer back to them when designing lessons or working with the user.
+
+## Common Mistakes
+
+- **Teaching from your own memory because the topic feels familiar.** Familiarity is the exact condition under which parametric knowledge feels like recall and is actually a guess. Ground it or cut it.
+- **Trusting a citation because it exists.** A source that was right two years ago produces a confidently wrong lesson with a link attached. Check the `Verified:` date before a resource justifies a claim.
+- **Mistaking coverage for learning.** Material presented is not material retained. A learning record needs demonstrated evidence, not a session that went well.
+- **Batching the mission interview.** A list of questions gets form-shaped answers and buries the vague one. One at a time, then dig.
+- **Building the whole session around new material.** Without retrieval of older material first, you are training fluency and calling it retention. Open with recall.
+- **Regenerating a long-lived document instead of amending it.** The rebuild silently refills gaps with uncited content and looks tidier for it.
+- **Letting the mission go stale.** A mission that no longer matches what the user wants steers every session quietly and is never the thing anyone suspects.
+- **Promoting a term to the glossary on first contact.** The glossary records compressed understanding, not exposure. Wait until the user can use the term correctly.
+- **Making a lesson longer because the topic is important.** Importance is a reason to split it, not to exceed working memory. One tangible win per lesson.
+- **Recomputing direction from scratch each session.** Read `NOTES.md`'s `NEXT:` line and `PLAN.md` first. Silently re-deriving the whole plan wastes the session and loses what the last one decided.
+- **Solving difficulty backwards.** Difficulty is the enemy while acquiring knowledge and the tool while drilling skills. Applying it the wrong way round produces either a confusing explainer or a comfortable drill that teaches nothing.

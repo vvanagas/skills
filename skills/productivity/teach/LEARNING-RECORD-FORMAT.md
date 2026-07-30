@@ -45,6 +45,35 @@ Write one when any of these is true:
 - Anything already captured tersely in [[GLOSSARY.md]] as a term definition. Don't duplicate.
 - Session-by-session activity logs. Learning records are not a journal — they are decision-grade insights.
 
+## What closes a concept
+
+"Coverage is not learning" is unenforceable without saying what _is_. A concept leaves the open set **iff exactly one** of these holds. They sit on two axes.
+
+**Axis 1 — the user now knows it (evidence required):**
+
+1. **Demonstrated** — recalled unprompted, or used correctly on a case they had not seen. Record the evidence, not the impression.
+2. **Dissolved** — the concept turned out not to exist as framed, or rested on a false assumption now corrected. What to teach next changed; say how.
+
+**Axis 2 — proceeding without it (a named consequence required):**
+
+3. **Deferred** — explicitly not now. **Removes** it from the near-term plan. Name what it blocks and when it comes back.
+4. **Accepted-gap** — proceeding knowing it is missing. **Keeps** it in play, eyes open. Name what will be shakier because of it.
+
+Deferred and Accepted-gap are the pair a careless method merges. They differ by effect on the plan: defer removes the topic, accept keeps it as known-weak ground you will have to walk on.
+
+Anything else is **none of these**. In particular, a session that went well is not evidence, and "that makes sense" is acknowledgement rather than understanding — the reliable test is whether it survives a question they have not already been asked.
+
+| What happened | Closed? | Your move |
+|---|---|---|
+| Nodded along, said it was clear | No | Ask for it back in their own words, applied to a case you have not shown them |
+| Answered correctly, immediately after being told | No | Fluency, not storage. Re-test it next session before recording anything |
+| Recalled it unprompted a session later | Yes (Demonstrated) | Record it with the evidence; raise the floor |
+| "I already know this from {prior experience}" | Yes (Demonstrated) | Record it — and the _depth_ claimed, since that is what you are trusting |
+| "I was wrong about how that works, it's actually…" | Yes (Dissolved) | High value. Record what the misconception predicted elsewhere |
+| "Skip it, I don't need it for the mission" | Deferred | Name what it blocks; note when it returns |
+| "Move on, I'll be shaky there" | Accepted-gap | Name what gets harder; expect to pay for it later |
+| "I'll get to it eventually" | No | Not a decision. Leave it open and bring it back |
+
 ## Supersession
 
 When a later record contradicts an earlier one (the user's understanding deepened or corrected), mark the old record `Status: superseded by LR-NNNN` rather than deleting it. The history of how understanding evolved is itself useful signal.
