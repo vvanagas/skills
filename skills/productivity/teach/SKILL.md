@@ -17,9 +17,30 @@ argument-hint: "What would you like to learn about?"
      Deliberately NOT ported: grill-me's adversarial stance. It owns planning,
      where pressure is the point. This skill owns knowledge acquisition, where
      difficulty is the enemy (see Philosophy). The rigor transfers; the
-     antagonism does not. -->
+     antagonism does not.
+
+     v1.2 (2026-07-31): four more ports, from the reconcile and shape-me
+     siblings. From reconcile - the doc-on-trial principle applied to learning
+     records (the learner is the witness), its drift grades as the reading of
+     a retrieval result, and `unverifiable-here` as a state the v1.1 taxonomy
+     was missing. Also probe-to-dissolve before authoring. From shape-me -
+     diverge before converging on a fuzzy mission. Plus two house conventions
+     every sibling has and this skill lacked: a stated Iron Rule and a stated
+     scope boundary. -->
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
+
+## The Iron Rule
+
+**Ground every claim, and let the learner's recall — not your impression of the session — decide what they know.**
+
+Both halves are load-bearing and both fail silently. Teaching from your own memory produces fluent, confident, wrong lessons that look exactly like grounded ones. Judging understanding from how the session felt produces a zone of proximal development built on nothing, which then decides every lesson after it.
+
+## Scope
+
+This skill owns knowledge and skill acquisition: what to teach next, how to ground it, and how to tell whether it stuck.
+
+It does **not** own the quality of what the user builds with that knowledge - production rules, code style, and architecture belong to whatever ruleset the project uses (e.g. a `coding-rules` skill), and pulling them into a lesson early is the fastest way to overload a learner who is still acquiring the basics. It does not own designing the user's project either: widening a fuzzy idea and interrogating a plan are separate jobs (see `shape-me` / `grill-me` if present). Teach the skill; let the project's own tools shape the project.
 
 ## Teaching Workspace
 
@@ -68,6 +89,19 @@ Fluency can give the user an illusory sense of mastery, but storage strength is 
 
 Without dates you are guessing at intervals, and the guess always drifts toward "whatever we did last time", which is the opposite of spacing.
 
+**Read the retrieval result as a drift check.** The learning records are the claim; **the learner is the witness**. A record asserts that something was understood on a date - retrieval is what tests whether that assertion still holds. Grade what comes back:
+
+| What retrieval showed | Reading | What to do |
+|---|---|---|
+| Came back cold, unprompted | `still-true` | Ground to build on. Leave the record; note the successful retrieval and its date |
+| Came back with prompting, or half of it | `stale-in-emphasis` | Do not re-teach it whole. Re-drill the missing half, tighten, move on |
+| Gone, and the record says it was demonstrated | `confidently-false` | **Stop and deal with this first.** The record was wrong, or it decayed |
+| Cannot be settled at a desk | `unverifiable-here` | Do not guess. See the learning-record format |
+
+`confidently-false` is the highest-value signal the workspace produces, and the easiest to walk past because it feels like a step backwards. It is not: every lesson taught since that record was computed from a floor that was not there. Supersede the record (see [LEARNING-RECORD-FORMAT.md](./LEARNING-RECORD-FORMAT.md)), and treat the concept as open again - it now outranks whatever the plan said was next.
+
+The arrow only points one way. When the record and the learner disagree, **the record is wrong**. Never argue the learner into agreeing with a record, and never quietly leave a falsified record standing because re-teaching feels like lost ground.
+
 ## Lessons
 
 A lesson is the main thing you produce — the unit in which knowledge and skills reach the user. Each lesson is one self-contained HTML file, saved to `./lessons/` and titled `0001-<dash-case-name>.html` where the number increments each time.
@@ -112,6 +146,8 @@ If the user is unclear about the mission, or the `MISSION.md` is not populated, 
 
 Push past the first answer in particular. "To get better at X" is the rehearsed answer; the real mission is one or two follow-ups behind it, and it usually names something the user wants to *have* or *do*, not something they want to know.
 
+Once the *why* is clear but the *thing* is still fuzzy, widen before committing: offer a few genuinely distinct candidate missions rather than converging on the first concrete one to surface. See [MISSION-FORMAT.md](./MISSION-FORMAT.md).
+
 Failing to understand the mission will mean knowledge acquisition is not grounded in real-world goals. Lessons will feel too abstract. You will have no way of judging what the user should do next.
 
 Missions may change as the user develops more skills and knowledge. This is normal - make sure to update the `MISSION.md` and add a learning record to capture the change. Confirm with the user before changing the mission.
@@ -125,6 +161,16 @@ The user may specify an exact thing they want to learn. If they don't, figure ou
 - Reading their `learning-records`
 - Figuring out the right thing to teach them based on their mission
 - Teach the most relevant thing that fits in their zone of proximal development
+
+### Probe before you author
+
+Before writing a lesson, **ask one question that would make it unnecessary**: "before I write this - show me how you'd do X", or "what happens if Y?". Thirty seconds, and three outcomes, all of them cheaper than authoring:
+
+- **They know it.** The lesson dissolves. Write the learning record instead and take the next thing. This is the cheapest possible teaching and the skill's records will never tell you it was available - only the learner can.
+- **They half know it.** The lesson just got much smaller and much better aimed: teach the missing half, not the whole topic.
+- **They don't know it.** You now have a concrete wrong answer to build the explanation against, which beats a generic one every time.
+
+Prior knowledge discounts the plan **only for what it demonstrably covers**. A learner strong in one area will look strong in an adjacent one, and adjacency is not transfer until it is probed - the neighbouring skill is exactly where a confident wrong answer hides. Probe the boundary rather than assuming it.
 
 ## The Plan
 
@@ -208,3 +254,7 @@ The user will sometimes express preferences of how they want to be taught, or th
 - **Making a lesson longer because the topic is important.** Importance is a reason to split it, not to exceed working memory. One tangible win per lesson.
 - **Recomputing direction from scratch each session.** Read `NOTES.md`'s `NEXT:` line and `PLAN.md` first. Silently re-deriving the whole plan wastes the session and loses what the last one decided.
 - **Solving difficulty backwards.** Difficulty is the enemy while acquiring knowledge and the tool while drilling skills. Applying it the wrong way round produces either a confusing explainer or a comfortable drill that teaches nothing.
+- **Authoring before probing.** One question can dissolve the whole lesson. Ask it before spending the session writing something they already know.
+- **Trusting a learning record because you wrote it.** A record is a claim with a date on it. The learner is the witness, and a falsified record is the most useful thing a session can produce — not a setback to skip past.
+- **Rounding an unsettled concept up to Demonstrated.** If it cannot be checked at a desk, mark it unverifiable and name the probe. A guess entered as a fact becomes the floor for everything taught afterwards.
+- **Converging on the first concrete mission that surfaces.** A fuzzy goal deserves a few genuinely distinct candidates before one becomes a nine-month commitment.

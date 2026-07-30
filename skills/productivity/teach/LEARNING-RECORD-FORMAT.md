@@ -61,6 +61,12 @@ Write one when any of these is true:
 
 Deferred and Accepted-gap are the pair a careless method merges. They differ by effect on the plan: defer removes the topic, accept keeps it as known-weak ground you will have to walk on.
 
+**And one state that does _not_ close anything:**
+
+5. **Unverifiable here** — it cannot be settled at a desk. Some understanding only shows up in real-world contact: whether a technique holds under pressure, whether a judgement call is sound, whether a skill survives an audience. Mark it, name the probe that _would_ settle it (try it for real, take it to the community, revisit after N sessions), and leave the concept **open**.
+
+This state exists because the four above are all decisions, and an agent with only decisions available will round an unsettled concept up to Demonstrated. That is guessing wearing a taxonomy. A marked unknown is worth more than a confident wrong entry, because the confident entry silently becomes the floor for everything taught next.
+
 Anything else is **none of these**. In particular, a session that went well is not evidence, and "that makes sense" is acknowledgement rather than understanding — the reliable test is whether it survives a question they have not already been asked.
 
 | What happened | Closed? | Your move |
@@ -72,8 +78,13 @@ Anything else is **none of these**. In particular, a session that went well is n
 | "I was wrong about how that works, it's actually…" | Yes (Dissolved) | High value. Record what the misconception predicted elsewhere |
 | "Skip it, I don't need it for the mission" | Deferred | Name what it blocks; note when it returns |
 | "Move on, I'll be shaky there" | Accepted-gap | Name what gets harder; expect to pay for it later |
+| Correct in principle, never done for real | Unverifiable here | Name the probe — do it in the world, then record |
 | "I'll get to it eventually" | No | Not a decision. Leave it open and bring it back |
 
 ## Supersession
 
 When a later record contradicts an earlier one (the user's understanding deepened or corrected), mark the old record `Status: superseded by LR-NNNN` rather than deleting it. The history of how understanding evolved is itself useful signal.
+
+**A record falsified by retrieval is superseded too, and it is the important case.** When something a record claims was Demonstrated does not come back — see the retrieval grades in [SKILL.md](./SKILL.md) — the record was wrong or the knowledge decayed, and either way it has been acting as a floor that was not there. Mark it `Status: falsified by LR-NNNN (retrieval, YYYY-MM-DD)`, write the new record with what actually came back, and reopen the concept.
+
+Do not quietly leave it standing. Re-teaching feels like lost ground, which is exactly why this gets skipped — and every lesson built on that floor inherits the error. The learner is the witness; when the record and the learner disagree, the record is what is wrong.
