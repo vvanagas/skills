@@ -9,10 +9,14 @@ They are the teaching equivalent of ADRs: they capture non-obvious lessons, key 
 ```md
 # {Short title of what was learned or established}
 
+`{YYYY-MM-DD}`
+
 {1-3 sentences: what was learned (or what prior knowledge was established), and why it matters for future sessions.}
 ```
 
-That is the whole format. A learning record can be a single paragraph. The value is recording _that_ this is now known and _why_ it changes what to teach next — not in filling out sections.
+That is the whole format. A learning record can be a single paragraph plus a date. The value is recording _that_ this is now known and _why_ it changes what to teach next — not in filling out sections.
+
+**The date is not decoration.** It is the only thing in the workspace that makes spacing executable: without it, "distribute practice over time" has no notion of time, and quietly degrades into "revisit whatever came up last". Records are read oldest-first at the start of a session precisely because the date is there. One line, and it buys the retention half of the method.
 
 ## Optional sections
 
