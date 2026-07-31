@@ -35,7 +35,7 @@ Scan `./learning-records/` for the highest existing number and increment by one.
 Write one when any of these is true:
 
 1. **The user demonstrated genuine understanding of something non-trivial** — not just exposure, but evidence they can use the concept correctly. This sets a new floor for what to teach next.
-2. **The user disclosed prior knowledge** — "I already know X." Record it so future sessions don't re-teach it. Also record the _depth_ claimed.
+2. **The user disclosed prior knowledge** — "I already know X." Record it, with the _depth_ claimed, as **Claimed** rather than Demonstrated (see below), so future sessions know both what was asserted and that it has not yet been tested.
 3. **A misconception was corrected** — the user previously believed something wrong and now sees why. These are high-value: they predict future stumbling blocks for related topics.
 4. **The mission shifted in response to learning** — the user discovered they cared about something different than they thought. Cross-link to [[MISSION.md]] and update it.
 
@@ -61,9 +61,13 @@ Write one when any of these is true:
 
 Deferred and Accepted-gap are the pair a careless method merges. They differ by effect on the plan: defer removes the topic, accept keeps it as known-weak ground you will have to walk on.
 
-**And one state that does _not_ close anything:**
+**And two states that do _not_ close anything:**
 
-5. **Unverifiable here** — it cannot be settled at a desk. Some understanding only shows up in real-world contact: whether a technique holds under pressure, whether a judgement call is sound, whether a skill survives an audience. Mark it, name the probe that _would_ settle it (try it for real, take it to the community, revisit after N sessions), and leave the concept **open**.
+5. **Claimed** — the learner says they already know it. Record the claim and the _depth_ they claimed, because it is real information and it changes what you probe first. It is **not** evidence: Iron Rule 1 says recall decides, and a self-report is not a recall. Ask one boundary question or one novel application, then promote **only the part they demonstrate** and leave the rest claimed. A claim is usually accurate about the centre of a topic and optimistic at its edges, about version-specific behaviour, and about knowledge that has quietly decayed — and the edge is exactly where you were about to build.
+
+   Do not use this as licence to march a competent learner through basics. The probe is small, aimed at the boundary, and the normal outcome is that most of the claim is promoted in one question and the lesson shrinks or dissolves.
+
+6. **Unverifiable here** — it cannot be settled at a desk. Some understanding only shows up in real-world contact: whether a technique holds under pressure, whether a judgement call is sound, whether a skill survives an audience. Mark it, name the probe that _would_ settle it (try it for real, take it to the community, revisit after N sessions), and leave the concept **open**.
 
 This state exists because the four above are all decisions, and an agent with only decisions available will round an unsettled concept up to Demonstrated. That is guessing wearing a taxonomy. A marked unknown is worth more than a confident wrong entry, because the confident entry silently becomes the floor for everything taught next.
 
@@ -74,7 +78,7 @@ Anything else is **none of these**. In particular, a session that went well is n
 | Nodded along, said it was clear | No | Ask for it back in their own words, applied to a case you have not shown them |
 | Answered correctly, immediately after being told | No | Fluency, not storage. Re-test it next session before recording anything |
 | Recalled it unprompted a session later | Yes (Demonstrated) | Record it with the evidence; raise the floor |
-| "I already know this from {prior experience}" | Yes (Demonstrated) | Record it — and the _depth_ claimed, since that is what you are trusting |
+| "I already know this from {prior experience}" | No — **Claimed** | Record the claim and its depth, ask one boundary question, promote only what is demonstrated |
 | "I was wrong about how that works, it's actually…" | Yes (Dissolved) | High value. Record what the misconception predicted elsewhere |
 | "Skip it, I don't need it for the mission" | Deferred | Name what it blocks; note when it returns |
 | "Move on, I'll be shaky there" | Accepted-gap | Name what gets harder; expect to pay for it later |
